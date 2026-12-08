@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Absensi Tenaga Kesehatan - Rescue Medika",
+  "short_name": "Absensi Klinik",
+  "description": "Absensi tenaga kesehatan Klinik Pratama Rawat Jalan Rescue Medika",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1E2024",
+  "theme_color": "#1E2024",
+  "categories": ["medical", "productivity", "business"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

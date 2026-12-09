@@ -17,22 +17,22 @@
 :root{
   --grafit:#1E2024; --grafit-2:#2A2D33;
   --baja-50:#F2F3F5; --baja-100:#E4E6EA; --baja-300:#B9BEC6; --baja-600:#5B616B;
-  --tembaga:#B85A14; --tembaga-gelap:#8F4310; --sinyal:#F28C28;
+  --tembaga:#B85A14; --tembaga-gelap:#8F4310; --sinyal:#F28C28; --fokus:#B85A14;
   --hijau:#1F7A4D; --merah:#B3261E; --kuning:#8A6100;
-  --bg:var(--baja-50); --kartu:#FFFFFF; --teks:#1B1D21; --teks-2:#4B515B; --garis:var(--baja-100); --garis-2:var(--baja-300);
+  --bg:var(--baja-50); --kartu:#FFFFFF; --teks:#1B1D21; --teks-2:#4B515B; --garis:var(--baja-100); --garis-2:#868C95;
   --info-bg:#E8EEF7; --ok-bg:#E3F3EA; --err-bg:#FBE9E7; --warn-bg:#FFF3D6;
   --sisi-atas:env(safe-area-inset-top,0px); --sisi-bawah:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#131518; --kartu:#1E2024; --teks:#E9EBEE; --teks-2:#B0B5BD; --garis:#2E3238; --garis-2:#454B54;
-    --tembaga:#E8883A; --tembaga-gelap:#C8661F; --info-bg:#1E2A3A; --ok-bg:#16301F; --err-bg:#3A1C19; --warn-bg:#3A2E10;
+  :root{--bg:#131518; --kartu:#1E2024; --teks:#E9EBEE; --teks-2:#B0B5BD; --garis:#2E3238; --garis-2:#666C75;
+    --tembaga:#E8883A; --tembaga-gelap:#C8661F; --fokus:#F28C28; --info-bg:#1E2A3A; --ok-bg:#16301F; --err-bg:#3A1C19; --warn-bg:#3A2E10;
     --hijau:#5CC98E; --merah:#FF8A80; --kuning:#F2C14E;}
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--teks);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
 body{padding-bottom:calc(76px + var(--sisi-bawah))}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--sinyal);outline-offset:2px}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
 [hidden]{display:none!important}
 
 /* Kepala: jam resmi server adalah unsur utama tampilan */
@@ -65,7 +65,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--tembaga)}
 .segmen label{flex:1;min-width:110px;margin:0;text-align:center;padding:11px 10px;border:1.5px solid var(--garis-2);border-radius:10px;font-weight:600;cursor:pointer}
 .segmen input:checked+label{background:var(--grafit);color:#fff;border-color:var(--grafit)}
 @media (prefers-color-scheme:dark){.segmen input:checked+label{background:var(--tembaga);border-color:var(--tembaga);color:#111}}
-.segmen input:focus-visible+label{outline:3px solid var(--sinyal);outline-offset:2px}
+.segmen input:focus-visible+label{outline:3px solid var(--fokus);outline-offset:2px}
 .baris-dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .baris-dua>*{min-width:0}
 input[type=date],input[type=time]{min-width:0;max-width:100%}
@@ -79,7 +79,7 @@ input[type=date],input[type=time]{min-width:0;max-width:100%}
 
 .ttd-wadah{border:1.5px dashed var(--garis-2);border-radius:10px;background:#fff;position:relative;overflow:hidden}
 .ttd-wadah canvas{display:block;width:100%;height:auto;aspect-ratio:8/3;touch-action:none;cursor:crosshair}
-.ttd-petunjuk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A9099;font-size:.9rem;pointer-events:none}
+.ttd-petunjuk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5B616B;font-size:.9rem;pointer-events:none}
 .ttd-bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
 
 .tombol{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 18px;border:0;border-radius:12px;font-weight:700;cursor:pointer;background:var(--grafit);color:#fff}
@@ -121,6 +121,20 @@ table.rekap{border-collapse:collapse;width:100%;min-width:560px;font-size:.88rem
 table.rekap th,table.rekap td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--garis);vertical-align:top}
 table.rekap th{background:var(--garis);font-weight:700;position:sticky;top:0}
 table.rekap tr.klik{cursor:pointer} table.rekap tr.klik:hover{background:var(--garis)}
+.tombol.kecil,.tombol.garis.kecil{min-height:44px}
+#st-rekap,#st-kegiatan{min-height:44px}
+label:has(input[type=checkbox]){min-height:44px;display:flex;align-items:center;gap:10px}
+.daftar-kartu{display:none}
+.rekap-kartu{display:block;width:100%;text-align:left;background:var(--kartu);border:1px solid var(--garis-2);border-radius:12px;padding:12px 14px;margin:0 0 10px;min-height:44px;cursor:pointer;color:var(--teks)}
+.rekap-kartu:hover{background:var(--garis)}
+.rk-atas{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rk-kegiatan{display:block;margin:4px 0 8px;color:var(--teks-2);font-size:.9rem}
+.rk-jam{display:flex;gap:24px}
+.rk-jam small{display:block;color:var(--teks-2)}
+.jam-nilai{font-variant-numeric:tabular-nums;font-weight:600}
+.jam-peringatan{font-weight:700;color:var(--merah)}
+.jam-admin{margin:0 0 12px;font-size:.9rem;color:var(--teks-2)} .jam-admin b{font-variant-numeric:tabular-nums;color:var(--teks)}
+@media (max-width:720px){.tabel-bungkus{display:none}.daftar-kartu{display:block}}
 .lencana{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:700;background:var(--info-bg)}
 .lencana.lengkap{background:var(--ok-bg);color:var(--hijau)} .lencana.buka{background:var(--warn-bg);color:var(--kuning)} .lencana.batal{background:var(--err-bg);color:var(--merah)}
 .ttd-img{max-width:100%;height:70px;background:#fff;border:1px solid var(--garis);border-radius:8px;padding:2px}
@@ -252,6 +266,7 @@ table.rekap tr.klik{cursor:pointer} table.rekap tr.klik:hover{background:var(--g
     </div>
 
     <div id="admin-panel" hidden>
+<p class="jam-admin" id="jam-admin" aria-live="off">Jam server: <b>--:--:--</b> WIB</p>
       <div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 10px">
         <strong>Panel admin</strong><button class="tombol garis kecil" type="button" id="btn-logout">Keluar admin</button>
       </div>
@@ -367,11 +382,26 @@ function toast(teks, jenis) {
   var t = $('#toast'); t.textContent = teks; t.className = 'toast' + (jenis ? ' ' + jenis : ''); t.hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, jenis === 'err' ? 7000 : 4000);
 }
-function tutupLapis() { var l = $('#lapis'); l.hidden = true; l.textContent = ''; }
+var pemicuLapis = null;
 function bukaLapis(isi) {
+  pemicuLapis = document.activeElement;
   var l = $('#lapis'); l.textContent = ''; l.appendChild(h('div', { class: 'lembar', role: 'dialog', 'aria-modal': 'true' }, isi)); l.hidden = false;
   var f = l.querySelector('input,select,textarea,button'); if (f) f.focus();
 }
+function tutupLapis() {
+  var l = $('#lapis'); l.hidden = true; l.textContent = '';
+  if (pemicuLapis && typeof pemicuLapis.focus === 'function' && document.contains(pemicuLapis)) pemicuLapis.focus();
+  pemicuLapis = null;
+}
+document.addEventListener('keydown', function (e) {
+  var l = $('#lapis'); if (!l || l.hidden || e.key !== 'Tab') return;
+  var f = l.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])');
+  if (!f.length) return;
+  var a = f[0], z = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+  else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+});
+
 $('#lapis').addEventListener('click', function (e) { if (e.target === this) tutupLapis(); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#lapis').hidden) tutupLapis(); });
 
@@ -710,25 +740,41 @@ $('#k-simpan').addEventListener('click', async function () {
   toast(r.pesan, r.ok ? 'ok' : 'err'); if (r.ok) { $('#k-nama').value = ''; $('#k-mulai').value = ''; $('#k-selesai').value = ''; muatDaftarKegiatan(); }
 });
 
+function jamMasukEl(x) {
+  var dari = x.masukDari || (x.masuk ? 'catatan' : 'hilang');
+  if (dari === 'hilang') return h('span', { class: 'jam-peringatan', teks: '\u26A0 Belum tercatat' });
+  if (dari === 'dibuat') return h('span', { class: 'jam-nilai', title: 'Perkiraan dari waktu pembuatan data' }, h('span', { teks: '\u2248 ' + x.masuk }), h('small', { class: 'bantu', teks: ' perkiraan' }));
+  return h('span', { class: 'jam-nilai', teks: x.masuk });
+}
+function jamKeluarEl(x) {
+  if (x.keluar) return h('span', { class: 'jam-nilai', teks: x.keluar });
+  return h('span', { class: 'bantu', teks: x.status === 'Belum Pulang' ? 'Belum pulang' : '\u2013' });
+}
+function detakJamAdmin() { var s = $('#jam-admin'), j = $('#jam'); if (s && j) s.querySelector('b').textContent = j.textContent; }
 async function muatRekap() {
   var tb = $('#btn-muat'); tb.disabled = true; tb.classList.add('sedang');
   var r = await apiAdmin('adminRekap', { dari: $('#f-dari').value, sampai: $('#f-sampai').value, kegiatan: $('#f-kegiatan').value, profesi: $('#f-profesi').value, q: $('#f-q').value, sertakanBatal: $('#f-batal').checked });
   tb.disabled = false; tb.classList.remove('sedang');
   var wadah = $('#hasil-rekap'); wadah.textContent = '';
   if (!r.ok) { toast(r.pesan, 'err'); $('#aksi-rekap').hidden = true; return; }
-  dataRekap = r.baris; $('#aksi-rekap').hidden = !dataRekap.length;
+  dataRekap = r.baris; if (r.penandatangan && konfig) konfig.penandatangan = r.penandatangan; $('#aksi-rekap').hidden = !dataRekap.length;
   if (!dataRekap.length) { wadah.appendChild(h('div', { class: 'kartu kosong', teks: 'Tidak ada data pada filter ini.' })); return; }
   var belum = dataRekap.filter(function (x) { return x.status === 'Belum Pulang'; }).length;
   wadah.appendChild(h('p', { class: 'bantu', teks: dataRekap.length + ' catatan' + (belum ? ', ' + belum + ' belum pulang' : '') + (r.terpotong ? '. Hasil dipotong 3.000 baris; persempit filter.' : '') + '. Ketuk baris untuk koreksi.' }));
-  var tbl = h('table', { class: 'rekap' }, h('thead', {}, h('tr', {}, ['Tanggal', 'Nama', 'Kegiatan', 'Masuk', 'Keluar', 'Status'].map(function (t) { return h('th', { teks: t }); }))));
-  var tbd = h('tbody');
+  var kolom = ['Tanggal', 'Nama', 'Kegiatan', 'Masuk', 'Keluar', 'Status'];
+  var tbl = h('table', { class: 'rekap' }, h('thead', {}, h('tr', {}, kolom.map(function (t) { return h('th', { scope: 'col', teks: t }); }))));
+  var tbd = h('tbody'), kartu = h('div', { class: 'daftar-kartu' });
   dataRekap.forEach(function (x) {
-    var tr = h('tr', { class: 'klik', tabindex: '0', onclick: function () { formEdit(x); }, onkeydown: function (e) { if (e.key === 'Enter') formEdit(x); } },
+    var buka = function () { formEdit(x); };
+    tbd.appendChild(h('tr', { class: 'klik', tabindex: '0', onclick: buka, onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); buka(); } } },
       h('td', { teks: tanggalIndo(x.tanggal) }), h('td', {}, h('div', { teks: x.nama }), h('div', { class: 'bantu', teks: x.profesi })),
-      h('td', { teks: x.kegiatan }), h('td', { teks: x.masuk }), h('td', { teks: x.keluar || '-' }), h('td', {}, lencana(x.status)));
-    tbd.appendChild(tr);
+      h('td', { teks: x.kegiatan }), h('td', {}, jamMasukEl(x)), h('td', {}, jamKeluarEl(x)), h('td', {}, lencana(x.status))));
+    kartu.appendChild(h('button', { type: 'button', class: 'rekap-kartu', 'aria-label': 'Koreksi catatan ' + x.nama + ', ' + tanggalIndo(x.tanggal), onclick: buka },
+      h('span', { class: 'rk-atas' }, h('span', {}, h('strong', { teks: x.nama }), h('span', { class: 'bantu', teks: ' ' + x.profesi })), lencana(x.status)),
+      h('span', { class: 'rk-kegiatan', teks: x.kegiatan + ' · ' + tanggalIndo(x.tanggal) }),
+      h('span', { class: 'rk-jam' }, h('span', {}, h('small', { teks: 'Masuk' }), jamMasukEl(x)), h('span', {}, h('small', { teks: 'Keluar' }), jamKeluarEl(x)))));
   });
-  tbl.appendChild(tbd); wadah.appendChild(h('div', { class: 'tabel-bungkus' }, tbl));
+  tbl.appendChild(tbd); wadah.appendChild(h('div', { class: 'tabel-bungkus' }, tbl)); wadah.appendChild(kartu);
 }
 $('#btn-muat').addEventListener('click', muatRekap);
 
@@ -857,7 +903,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function () { 
 (function mulai() {
   var n = bacaLokal('rm.nama'), kd = bacaLokal('rm.kode');
   if (n) $('#nama').value = n; if (kd) { $('#kode').value = kd; $('#ingat').checked = true; }
-  perbaruiSambungan(); detakJam(); setInterval(detakJam, 1000);
+  perbaruiSambungan(); detakJam(); detakJamAdmin(); setInterval(function () { detakJam(); detakJamAdmin(); }, 1000);
   muatKonfig().then(function (ok) { if (ok) { papan.ukur(); if (n && kd) cekStatus(true); } });
   papan.ukur(); adminTampil();
 })();

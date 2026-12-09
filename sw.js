@@ -2,7 +2,7 @@
  * Data absensi TIDAK pernah disimpan atau dilayani dari cache: semua permintaan ke server Apps Script
  * (lintas asal) dibiarkan langsung ke jaringan.
  * Naikkan VERSI_CACHE setiap kali berkas aplikasi diperbarui. */
-var VERSI_CACHE = 'absensi-klinik-v1.0.0';
+var VERSI_CACHE = 'absensi-klinik-v1.1.0';
 var BERKAS_INTI = ['./', './index.html', './config.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/logo-app.png', './icons/favicon-32.png'];
 
